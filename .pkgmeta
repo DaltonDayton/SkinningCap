@@ -1,0 +1,6 @@
+package-as: SkinningCap
+
+ignore:
+  - tests
+  - .github
+  - README.md

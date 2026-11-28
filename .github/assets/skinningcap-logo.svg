@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="75%">
+      <stop offset="0" stop-color="#3a2a1c"/>
+      <stop offset="1" stop-color="#140e09"/>
+    </radialGradient>
+    <linearGradient id="hide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c98f52"/>
+      <stop offset="1" stop-color="#8f5a2b"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="72" fill="url(#bg)"/>
+  <rect x="10" y="10" width="492" height="492" rx="64" fill="none" stroke="#d9a441" stroke-width="6"/>
+  <!-- stretched pelt -->
+  <path fill="url(#hide)" stroke="#4d2e12" stroke-width="10" stroke-linejoin="round"
+    d="M222 74 Q256 92 290 74 L306 118 Q372 96 432 112 Q440 152 412 184 Q372 180 348 206
+       Q362 256 350 306 Q392 330 436 352 Q438 398 404 424 Q364 392 322 384
+       Q300 420 256 462 Q212 420 190 384 Q148 392 108 424 Q74 398 76 352
+       Q120 330 162 306 Q150 256 164 206 Q140 180 100 184 Q72 152 80 112
+       Q140 96 206 118 Z"/>
+  <!-- cap bar with arrow stopping against it -->
+  <rect x="176" y="150" width="160" height="16" rx="8" fill="#ffd866" stroke="#4d2e12" stroke-width="5"/>
+  <path d="M256 178 L298 222 H272 V250 H240 V222 H214 Z" fill="#ffd866" stroke="#4d2e12" stroke-width="5" stroke-linejoin="round"/>
+  <text x="256" y="352" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif"
+        font-weight="900" font-size="96" fill="#fff3d1" stroke="#4d2e12" stroke-width="10" paint-order="stroke" stroke-linejoin="round">Lv</text>
+</svg>
