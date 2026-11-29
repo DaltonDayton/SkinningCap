@@ -3,6 +3,7 @@
 ## Notes: Shows the highest mob level you can skin on the Skinning skill bar.
 ## Author: Xavaat
 ## Version: @project-version@
+## IconTexture: Interface\AddOns\SkinningCap\icon
 
 Formula.lua
 SkinningCap.lua
