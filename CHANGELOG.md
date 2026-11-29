@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+- No gameplay changes. Tidied the release packaging and changelog.
+
 ## 1.0.1
 
 - Added an icon for the in-game AddOn list.
