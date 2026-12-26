@@ -5,6 +5,7 @@ ignore:
   - .github
   - .claude
   - README.md
+  - CLAUDE.md
 
 manual-changelog:
   filename: CHANGELOG.md
