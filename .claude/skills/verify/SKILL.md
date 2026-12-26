@@ -23,8 +23,11 @@ There is nothing to start for the offline half:
 ```
 
 It syntax-checks every file in `SkinningCap.toc` with `luajit`, runs `tests/formula_test.lua`, and
-runs `.claude/skills/verify/smoke.lua`, all on `lua5.1` (the game runs Lua 5.1). Ready means the
-last line is `exit 0`.
+runs `.claude/skills/verify/smoke.lua`, all on `lua5.1` (the game runs Lua 5.1). It then checks
+the release: the files the packager would zip are exactly the `.toc`, the files it loads and
+`SHIP_EXTRA` in `verify.sh`, and a change to any of them since the last `v*` tag comes with a new
+top entry in `CHANGELOG.md`. Ready means the last line is `exit 0`. CI runs the same command
+(`.github/workflows/verify.yml`).
 
 The real client is the user's own game session. Do not launch, close or restart it. The game loads
 the addon from `Interface/AddOns/SkinningCap` under the `_forever_` folder. On this machine that

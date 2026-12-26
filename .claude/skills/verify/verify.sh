@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Skinning Cap verification helper. Read-only outside .verify/, where it keeps its output.
-#   verify.sh offline          syntax check, formula tests, and the addon run against a fake client
+#   verify.sh offline          syntax check, formula tests, the addon run against a fake client, and the release zip's contents
 #   verify.sh doctor           does the game load this code, and is it worth driving?
 #   verify.sh shot [minutes]   copy the newest in-game screenshot (default: at most 10 minutes old) into .verify/
 #   verify.sh shot <image>     copy an image the user pasted into the chat into .verify/
@@ -15,6 +15,48 @@ game_running() { pgrep -af 'Wow\.exe' | grep -qi '[\\/]_forever_[\\/]Wow\.exe'; 
 
 toc_files() { grep -v '^#' "$ROOT/SkinningCap.toc" | tr -d '\r' | sed 's#\\#/#g' | grep -v '^$'; }
 
+# the release zip is these files and nothing else; the toc and the files it loads are added to them
+SHIP_EXTRA="CHANGELOG.md LICENSE icon.tga"
+
+wanted() { echo SkinningCap.toc; toc_files; tr ' ' '\n' <<<"$SHIP_EXTRA"; }
+
+# what the packager would zip: every file git would commit, minus dot paths (the packager skips
+# those itself) and minus the ignore list in .pkgmeta
+shipped() {
+    local file entry skip
+    git -C "$ROOT" ls-files --cached --others --exclude-standard | grep -Ev '(^|/)\.' | while read -r file; do
+        [[ -f "$ROOT/$file" ]] || continue
+        skip=0
+        while read -r entry; do
+            [[ "$file" == "$entry" || "$file" == "$entry"/* ]] && skip=1
+        done < <(awk '/^ignore:/ {on = 1; next} /^[^ ]/ {on = 0} on && /^ *- / {sub(/^ *- */, ""); print}' "$ROOT/.pkgmeta" | tr -d '\r')
+        [[ $skip == 1 ]] || echo "$file"
+    done
+}
+
+release() {
+    local failed=0 file tag top changed
+    while read -r file; do
+        echo "FAIL  $file would ship to players in the release zip: list it under ignore: in .pkgmeta, or add it to SHIP_EXTRA in verify.sh if players need it"; failed=1
+    done < <(LC_ALL=C comm -23 <(shipped | LC_ALL=C sort) <(wanted | LC_ALL=C sort))
+    while read -r file; do
+        echo "FAIL  the release zip needs $file and would not contain it: create it, and keep it out of .gitignore and the ignore: list in .pkgmeta"; failed=1
+    done < <(LC_ALL=C comm -13 <(shipped | LC_ALL=C sort) <(wanted | LC_ALL=C sort))
+    tag="$(git -C "$ROOT" describe --tags --abbrev=0 --match 'v*' 2>/dev/null)"
+    if [[ -z "$tag" ]]; then
+        echo "note  no release tag is reachable from here, so the changelog was not checked"
+        return $failed
+    fi
+    top="$(sed -n 's/^## *//p' "$ROOT/CHANGELOG.md" 2>/dev/null | head -1 | tr -d '\r')"
+    changed="$(wanted | while read -r file; do
+        git -C "$ROOT" diff --quiet "$tag" -- "$file" 2>/dev/null && git -C "$ROOT" cat-file -e "$tag:$file" 2>/dev/null || echo "$file"
+    done | tr '\n' ' ')"
+    if [[ -n "$changed" ]] && { [[ -z "$top" ]] || git -C "$ROOT" rev-parse -q --verify "refs/tags/v$top" >/dev/null; }; then
+        echo "FAIL  files players get changed since $tag (${changed% }) and the top entry of CHANGELOG.md is ${top:-missing}: add a '## <next version>' entry above it saying what changed for players"; failed=1
+    fi
+    return $failed
+}
+
 offline() {
     local failed=0
     cd "$ROOT" || return 1
@@ -25,6 +67,8 @@ offline() {
     lua5.1 tests/formula_test.lua || failed=1
     echo "== lua5.1 .claude/skills/verify/smoke.lua"
     lua5.1 "$HERE/smoke.lua" || failed=1
+    echo "== release zip contents and changelog"
+    release || failed=1
     return $failed
 }
 
