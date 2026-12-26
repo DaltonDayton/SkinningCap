@@ -27,10 +27,10 @@ Get it from [CurseForge](https://www.curseforge.com/wow/addons/skinningcap), or 
 
 ## Development
 
-Run the formula tests from the repo root:
+One command checks everything that can be checked outside the game, and CI runs the same one. It needs `lua5.1` and `luajit`:
 
 ```sh
-lua tests/formula_test.lua
+.claude/skills/verify/verify.sh offline
 ```
 
 ## License
