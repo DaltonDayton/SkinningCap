@@ -15,4 +15,5 @@ cannot happen.
 | Every file the `.toc` loads is in the release zip. | `verify.sh offline`. |
 | A change to a file players get comes with a new top entry in `CHANGELOG.md`. | `verify.sh offline` compares against the last `v*` tag. |
 | Checks run one way: `.claude/skills/verify/verify.sh offline`. | `.github/workflows/verify.yml` runs that command on every push and pull request. |
+| Commit straight to `main`; do not make a branch unless asked. | Nothing. The operator's preference (2026-12-26). |
 | The readout is reported as working in the game only from a screenshot. | Nothing. Judgment call; the `verify` skill says how. |
