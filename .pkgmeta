@@ -3,6 +3,7 @@ package-as: SkinningCap
 ignore:
   - tests
   - .github
+  - .claude
   - README.md
 
 manual-changelog:
