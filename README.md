@@ -6,8 +6,6 @@ Skinning Cap is a World of Warcraft addon for the Forever client. The profession
 
 ![Skinning Cap showing Max Lv 22 on the Skinning bar](.github/assets/skinningcap-screenshot.png)
 
-The crop above is a real in-game shot. The files named in [Screenshots](#screenshots) are still waiting to be captured.
-
 ## Features
 
 - **Max Lv on the Skinning bar**: the highest mob level you can skin, at the right end of the bar.
@@ -56,22 +54,6 @@ There are no slash commands, options, or saved settings. After a manual install 
 - The hover target is the **Max Lv** text. The rest of the bar keeps the game's own tooltip.
 - Many skill values share a level. Below 100 skill the level moves every 10 points; from 100 up it moves every 5.
 - The addon finds the Skinning bar by the profession name the window displays. That has been seen on an English client.
-
-## Screenshots
-
-These files are placeholders. Capture them as described in [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md).
-
-<!-- PLACEHOLDER: docs/images/max-lv-readout.png is not captured yet -->
-![Max Lv on the Skinning bar](docs/images/max-lv-readout.png)
-
-<!-- PLACEHOLDER: docs/images/formula-tooltip.png is not captured yet -->
-![Tooltip with the formula and the player's skill](docs/images/formula-tooltip.png)
-
-<!-- PLACEHOLDER: docs/images/bonus-skill.png is not captured yet -->
-![Readout counting a Skinning bonus](docs/images/bonus-skill.png)
-
-<!-- PLACEHOLDER: docs/images/two-professions.png is not captured yet -->
-![Only the Skinning bar shows Max Lv](docs/images/two-professions.png)
 
 ## Development
 
