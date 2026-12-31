@@ -4,8 +4,8 @@ See the highest mob level you can skin, right on the Skinning bar.
 
 The professions window shows your Skinning skill. Skinning Cap adds **Max Lv** to the Skinning bar: the highest mob level that skill can skin, counting gear and racials. Hover the number for the formula.
 
-<!-- IMAGE PLACEHOLDER: upload docs/images/max-lv-readout.png on the CurseForge project's Images tab, then replace CURSEFORGE_IMAGE_URL_max-lv-readout with that image's URL. Do not invent a URL. -->
-![Max Lv on the Skinning bar](CURSEFORGE_IMAGE_URL_max-lv-readout)
+<!-- IMAGE PLACEHOLDER: upload `.github/assets/skinningcap-screenshot-840.png` on the CurseForge Images tab, then replace CURSEFORGE_IMAGE_URL_skinningcap-screenshot with that image's URL. Do not invent a URL. -->
+![Max Lv on the Skinning bar with the formula tooltip](CURSEFORGE_IMAGE_URL_skinningcap-screenshot)
 
 ## Features
 
@@ -14,9 +14,6 @@ The professions window shows your Skinning skill. Skinning Cap adds **Max Lv** t
 - **Always current**: updates when your skill changes. If the professions window is closed, the new number is there the next time you open it.
 - **Hover for the math**: the tooltip shows the formula and your own numbers.
 - **Zero setup**: no options, no slash commands, no saved data. Install it and open your professions window.
-
-<!-- IMAGE PLACEHOLDER: upload docs/images/formula-tooltip.png on the CurseForge project's Images tab, then replace CURSEFORGE_IMAGE_URL_formula-tooltip with that image's URL. Do not invent a URL. -->
-![Tooltip with the formula and your skill](CURSEFORGE_IMAGE_URL_formula-tooltip)
 
 ## How the level is worked out
 
