@@ -7,12 +7,16 @@ The repo already has a real crop at `.github/assets/skinningcap-screenshot.png` 
 ## Shared setup
 
 - Client: WoW Forever, Interface 16001, with this addon enabled.
-- Character: knows Skinning. For the bonus shot, wear gear or a racial that adds Skinning skill. For the two-profession shot, know a second primary profession.
+- Character: knows Skinning.
 - Place: any zone where the character can stand still with the professions window open. A quiet outdoor spot is enough; the readout does not depend on the zone.
 - UI: professions window open, dragged near the center of the screen so the tooltip has room on the right. Close bags, the map, and other large windows.
 - Alt+Z: leave the UI visible. These shots need the professions window, which Alt+Z hides along with the rest of the interface. Alt+Z is useful only for a later world shot that needs a clean background.
 - Capture: Print Screen at the game's current resolution. Crop to the professions window, plus the tooltip when it is open. Export PNG.
 - Size: at least 840 px wide. 840 px wide is the CurseForge-friendly width already used for `.github/assets/skinningcap-screenshot-840.png`. Keep the crop tall enough that both profession rows and the tooltip, when present, are fully in frame.
+
+### Capture setup (3440x1440 ultrawide)
+
+The owner captures on a 3440x1440 (21:9) ultrawide monitor. These shots are crops of the professions window, so capture at native 3440x1440 fullscreen. No resolution change is needed. Crop tightly to the window plus the tooltip. At 1440p the crop will be larger than at 1080p, so it easily meets the at-least-840px-wide rule. If the window looks small, raise UI scale rather than upscaling the image, and use the same UI scale for both shots.
 
 After each capture, check the number yourself: skill is trained rank plus the green bonus, then `floor(skill / 10) + 10` below 100 and `floor(skill / 5)` from 100 up.
 
@@ -30,22 +34,8 @@ After each capture, check the number yourself: skill is trained rank plus the gr
 - **Filename**: `formula-tooltip.png`
 - **Size**: crop of the professions window and the tooltip, at least 840 px wide.
 
-## 3. Bonus skill
-
-- **What to show**: the Skinning bar with a visible bonus (the green `+` on the skill text) and **Max Lv** computed from trained skill plus that bonus. If the bonus does not cross a level step, the shot still shows that the readout uses the total; say so in the caption.
-- **Where and how**: character with a Skinning bonus from gear or a racial. Open the professions window. Capture with the bonus visible on the bar. Hover is optional; the number on the bar is the point of this shot.
-- **Filename**: `bonus-skill.png`
-- **Size**: crop of the Skinning bar and the profession header, at least 840 px wide.
-
-## 4. Two professions
-
-- **What to show**: both primary profession bars. Only the Skinning bar has **Max Lv**. The other bar has no readout.
-- **Where and how**: character with Skinning and a second primary profession. Open the professions window so both bars are in frame. No tooltip.
-- **Filename**: `two-professions.png`
-- **Size**: crop of the professions window showing both bars, at least 840 px wide.
-
 ## After capture
 
-1. Save the PNGs as `docs/images/max-lv-readout.png`, `docs/images/formula-tooltip.png`, `docs/images/bonus-skill.png`, and `docs/images/two-professions.png`.
+1. Save the PNGs as `docs/images/max-lv-readout.png` and `docs/images/formula-tooltip.png`.
 2. In the README, remove the placeholder comments above those images.
 3. On CurseForge, open the project's Images tab, upload the same files, and replace each `CURSEFORGE_IMAGE_URL_<name>` in `docs/CURSEFORGE_DESCRIPTION.md` with the uploaded image URL.

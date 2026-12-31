@@ -67,12 +67,6 @@ These files are placeholders. Capture them as described in [docs/SCREENSHOTS.md]
 <!-- PLACEHOLDER: docs/images/formula-tooltip.png is not captured yet -->
 ![Tooltip with the formula and the player's skill](docs/images/formula-tooltip.png)
 
-<!-- PLACEHOLDER: docs/images/bonus-skill.png is not captured yet -->
-![Readout counting a Skinning bonus](docs/images/bonus-skill.png)
-
-<!-- PLACEHOLDER: docs/images/two-professions.png is not captured yet -->
-![Only the Skinning bar shows Max Lv](docs/images/two-professions.png)
-
 ## Development
 
 One command checks everything that can be checked outside the game, and CI runs the same one. It needs `lua5.1` and `luajit`:

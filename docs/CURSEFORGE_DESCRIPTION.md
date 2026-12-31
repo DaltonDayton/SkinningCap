@@ -36,12 +36,6 @@ For example, 75 skill skins up to level 17, 112 skill skins up to level 22, and 
 3. Read **Max Lv** at the right end of the Skinning bar.
 4. Hover that text to see the formula and your own numbers.
 
-<!-- IMAGE PLACEHOLDER: upload docs/images/bonus-skill.png on the CurseForge project's Images tab, then replace CURSEFORGE_IMAGE_URL_bonus-skill with that image's URL. Do not invent a URL. -->
-![Readout counting a Skinning bonus](CURSEFORGE_IMAGE_URL_bonus-skill)
-
-<!-- IMAGE PLACEHOLDER: upload docs/images/two-professions.png on the CurseForge project's Images tab, then replace CURSEFORGE_IMAGE_URL_two-professions with that image's URL. Do not invent a URL. -->
-![Only the Skinning bar shows Max Lv](CURSEFORGE_IMAGE_URL_two-professions)
-
 ## Commands
 
 There are no slash commands, options, or saved settings.
