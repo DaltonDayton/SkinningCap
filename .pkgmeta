@@ -4,6 +4,7 @@ ignore:
   - tests
   - .github
   - .claude
+  - docs
   - README.md
   - CLAUDE.md
 
