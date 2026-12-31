@@ -73,18 +73,6 @@ These files are placeholders. Capture them as described in [docs/SCREENSHOTS.md]
 <!-- PLACEHOLDER: docs/images/two-professions.png is not captured yet -->
 ![Only the Skinning bar shows Max Lv](docs/images/two-professions.png)
 
-## Releasing
-
-Push a `v*` tag. The `release` workflow packages that tag with the BigWigs packager, uploads the zip to [CurseForge](https://www.curseforge.com/wow/addons/skinningcap) project `1838364`, and creates a GitHub release for the same tag. The workflow uses the `CF_API_KEY` repository secret.
-
-A manual run is **Actions** → **release** → **Run workflow**. Enter an existing `v*` tag. Leave **skip_curseforge** unchecked to upload to CurseForge and create the GitHub release. Check **skip_curseforge** to package the tag and create only the GitHub release.
-
-The packager fills in the addon version from the tag. Later tags read the project id from `SkinningCap.toc`. The workflow also passes `-p 1838364` so a tag whose TOC predates that field still uploads.
-
-`v1.0.0`, `v1.0.1`, and `v1.0.2` were tagged on `main` before this workflow landed, so those tags will not start a release on their own. Leave them where they are. Those versions are already on CurseForge. To add a GitHub release, run the workflow with that tag and **skip_curseforge** checked.
-
-The player-facing CurseForge text is drafted in [docs/CURSEFORGE_DESCRIPTION.md](docs/CURSEFORGE_DESCRIPTION.md).
-
 ## Development
 
 One command checks everything that can be checked outside the game, and CI runs the same one. It needs `lua5.1` and `luajit`:
