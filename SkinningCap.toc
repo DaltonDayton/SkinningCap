@@ -4,6 +4,7 @@
 ## Author: Xavaat
 ## Version: @project-version@
 ## IconTexture: Interface\AddOns\SkinningCap\icon
+## X-Curse-Project-ID: 1838364
 
 Formula.lua
 SkinningCap.lua
